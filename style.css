@@ -1,0 +1,111 @@
+html, body {
+	margin: 0; padding: 0; width: 100%; height: 100%;
+	overflow: hidden; background: #05070a; color: #e8eef3;
+	font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	-webkit-user-select: none; user-select: none; cursor: default;
+}
+
+/* ---------------------------------------------------------------- diaporama */
+.slide {
+	position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+	background-size: cover; background-position: center center;
+	opacity: 0;
+	-webkit-transition: opacity 2.2s ease-in-out; transition: opacity 2.2s ease-in-out;
+}
+.slide.on { opacity: 1; }
+.slide.zoom-a { -webkit-animation: zoomA 14s linear forwards; animation: zoomA 14s linear forwards; }
+.slide.zoom-b { -webkit-animation: zoomB 14s linear forwards; animation: zoomB 14s linear forwards; }
+@-webkit-keyframes zoomA { from { -webkit-transform: scale(1.02) translate(0, 0); } to { -webkit-transform: scale(1.13) translate(-1.5%, -1%); } }
+@keyframes zoomA { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.13) translate(-1.5%, -1%); } }
+@-webkit-keyframes zoomB { from { -webkit-transform: scale(1.13) translate(1.5%, 1%); } to { -webkit-transform: scale(1.02) translate(0, 0); } }
+@keyframes zoomB { from { transform: scale(1.13) translate(1.5%, 1%); } to { transform: scale(1.02) translate(0, 0); } }
+
+/* ---------------------------------------------------------------- ambiance */
+#vignette {
+	position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+	background: -webkit-radial-gradient(center, ellipse cover, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%);
+	background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%);
+}
+#scanlines {
+	position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0.18;
+	background: -webkit-repeating-linear-gradient(top, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.6) 3px);
+	background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.6) 3px);
+}
+#topshade {
+	position: absolute; left: 0; top: 0; width: 100%; height: 180px;
+	background: -webkit-linear-gradient(top, rgba(3,6,10,0.85), rgba(3,6,10,0));
+	background: linear-gradient(to bottom, rgba(3,6,10,0.85), rgba(3,6,10,0));
+}
+#bottomshade {
+	position: absolute; left: 0; bottom: 0; width: 100%; height: 260px;
+	background: -webkit-linear-gradient(bottom, rgba(3,6,10,0.96) 0%, rgba(3,6,10,0.75) 45%, rgba(3,6,10,0) 100%);
+	background: linear-gradient(to top, rgba(3,6,10,0.96) 0%, rgba(3,6,10,0.75) 45%, rgba(3,6,10,0) 100%);
+}
+
+/* ---------------------------------------------------------------- logo */
+#logo { position: absolute; left: 56px; top: 44px; }
+#logo .name {
+	font-size: 58px; font-weight: 800; letter-spacing: 6px; line-height: 1;
+	color: #f2f6f9; text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+}
+#logo .name span { color: #59c8ff; }
+#logo .bar { width: 64px; height: 3px; background: #59c8ff; margin: 14px 0 10px 2px; box-shadow: 0 0 12px rgba(89,200,255,0.8); }
+#logo .sub { font-size: 13px; letter-spacing: 4px; color: #9fb3c2; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------- bouton musique */
+#mute {
+	position: absolute; right: 48px; top: 44px; width: 46px; height: 46px;
+	border: 1px solid rgba(89,200,255,0.45); background: rgba(5,12,20,0.55);
+	cursor: pointer; text-align: center;
+	-webkit-transition: background 0.2s, border-color 0.2s; transition: background 0.2s, border-color 0.2s;
+}
+#mute:hover { background: rgba(89,200,255,0.18); border-color: #59c8ff; }
+#mute svg { margin-top: 11px; }
+#mute .off { display: none; }
+#mute.muted .on { display: none; }
+#mute.muted .off { display: inline; }
+#mutehint {
+	position: absolute; right: 104px; top: 58px; font-size: 11px; letter-spacing: 2px;
+	color: #7f95a5; text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- astuces */
+#tip { position: absolute; left: 56px; bottom: 74px; width: 58%; }
+#tip .tag {
+	display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 3px;
+	color: #05121c; background: #59c8ff; padding: 5px 10px 4px 10px; margin-bottom: 12px;
+}
+#tip .tag.civ { background: #f0c75e; }
+#tip .tag.warn { background: #ff6b5e; }
+#tip .tag.lore { background: #b7c3cc; }
+#tip .text {
+	font-size: 22px; line-height: 1.4; color: #eef3f6; text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+#tip .inner { -webkit-transition: opacity 0.6s; transition: opacity 0.6s; }
+#tip .inner.hide { opacity: 0; }
+
+/* ---------------------------------------------------------------- progression */
+#status { position: absolute; right: 56px; bottom: 74px; text-align: right; }
+#status .line1 { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #dfe8ee; }
+#status .line2 {
+	font-size: 12px; color: #7f95a5; margin-top: 6px; max-width: 420px;
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#spinner {
+	display: inline-block; width: 16px; height: 16px; margin-left: 12px; vertical-align: -3px;
+	border: 2px solid rgba(89,200,255,0.25); border-top-color: #59c8ff; border-radius: 50%;
+	-webkit-animation: spin 0.9s linear infinite; animation: spin 0.9s linear infinite;
+}
+@-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#progress { position: absolute; left: 56px; right: 56px; bottom: 48px; height: 2px; background: rgba(255,255,255,0.10); }
+#progress .fill {
+	width: 0%; height: 100%; background: #59c8ff; box-shadow: 0 0 10px rgba(89,200,255,0.9);
+	-webkit-transition: width 0.6s ease-out; transition: width 0.6s ease-out;
+}
+#footer {
+	position: absolute; left: 56px; right: 56px; bottom: 20px;
+	font-size: 11px; letter-spacing: 3px; color: #5d7181; text-transform: uppercase;
+}
+#footer .right { float: right; }
