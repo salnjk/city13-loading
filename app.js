@@ -51,6 +51,11 @@
 
 	/* ================================================================ outils */
 	function $(id) { return document.getElementById(id); }
+
+	// Mode léger dans GMod (détecté par le navigateur, puis confirmé par les appels de GMod)
+	var preview = false;
+	function enableLite() { if (!preview && document.body.className.indexOf("lite") < 0) document.body.className += " lite"; }
+	if (/GMod|Awesomium|Valve/i.test(navigator.userAgent || "") || window.gmod) enableLite();
 	function shuffle(a) {
 		for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
 		return a;
@@ -180,13 +185,13 @@
 	}
 
 	window.GameDetails = function (servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language) {
-		inGMod = true;
+		inGMod = true; enableLite();
 		if (mapname) setText($("mapText"), mapname);
 		if (typeof volume === "number" && volume >= 0) playerVolume = volume;
 		if (!muted && !music.paused) fadeTo(targetVolume());
 	};
 	window.SetStatusChanged = function (status) {
-		inGMod = true;
+		inGMod = true; enableLite();
 		setText($("statusText"), translateStatus(status || ""));
 	};
 	window.SetFilesTotal = function (total) { inGMod = true; filesTotal = total; refreshProgress(); };
@@ -205,6 +210,7 @@
 	/* ================================================================ aperçu hors GMod */
 	setTimeout(function () {
 		if (inGMod) return;
+		preview = true; // simulation navigateur : ne pas passer en mode léger
 		var fake = ["Retrieving server info", "Workshop Complete", "Downloading", "Starting Lua", "Sending client info", "Loading map"];
 		var n = 120, left = n, step = 0;
 		window.SetFilesTotal(n);

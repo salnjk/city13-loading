@@ -109,3 +109,14 @@ html, body {
 	font-size: 11px; letter-spacing: 3px; color: #5d7181; text-transform: uppercase;
 }
 #footer .right { float: right; }
+
+/* ---------------------------------------------------------------- mode GMod (fluidité)
+   Le navigateur de GMod dessine sans accélération matérielle pendant que le jeu charge :
+   le zoom plein écran saccade. Dans GMod : pas de zoom, fondu plus court, pas de calque animé. */
+body.lite .slide {
+	-webkit-animation: none !important; animation: none !important;
+	-webkit-transform: none !important; transform: none !important;
+	-webkit-transition: opacity 1.2s ease-in-out; transition: opacity 1.2s ease-in-out;
+}
+body.lite #scanlines { display: none; }
+body.lite #logo .bar, body.lite #progress .fill { box-shadow: none; }
