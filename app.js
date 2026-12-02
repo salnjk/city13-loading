@@ -1,10 +1,10 @@
 /* Écran de chargement City 13 RP.
    Sécurité : aucune ressource externe, aucun envoi de données, aucun innerHTML
    (textes posés via textContent). Le SteamID transmis par GMod n'est ni lu ni stocké ;
-   seul le choix « musique coupée » est gardé en localStorage. */
+   seuls le choix « musique coupée » et la dernière image d'ouverture sont gardés en localStorage. */
 (function () {
 	/* ================================================================ réglages */
-	// Ordre alterné : Combine / civils / Résistance
+	// Images de fond : l'ordre est tiré au hasard à chaque connexion (voir « diaporama »)
 	var IMAGES = ["assets/bg4.jpg", "assets/bg3.jpg", "assets/bg1.jpg", "assets/bg5.jpg", "assets/bg6.jpg", "assets/bg2.jpg"];
 
 	// Préchargement : évite un écran noir au premier passage de chaque image
@@ -63,20 +63,41 @@
 	function setText(el, text) { el.textContent !== undefined ? (el.textContent = text) : (el.innerText = text); }
 
 	/* ================================================================ diaporama */
+	// Ordre aléatoire à chaque connexion, sans jamais rouvrir sur la même image que la fois précédente
+	// ni enchaîner deux fois la même image quand le diaporama recommence un tour.
+	var lastFirst = null;
+	try { lastFirst = window.localStorage && localStorage.getItem("c13_lastbg"); } catch (e) {}
+
+	function newOrder(avoid) {
+		var order = shuffle(IMAGES.slice(0));
+		if (order.length > 1 && order[0] === avoid) {
+			var j = 1 + Math.floor(Math.random() * (order.length - 1));
+			var t = order[0]; order[0] = order[j]; order[j] = t;
+		}
+		return order;
+	}
+
+	var order = newOrder(lastFirst);
+	try { localStorage.setItem("c13_lastbg", order[0]); } catch (e) {}
+
 	var slides = [$("slideA"), $("slideB")], slideIndex = 0, imageIndex = 0, zoomFlip = false;
 
 	function nextSlide() {
 		var el = slides[slideIndex];
 		var other = slides[1 - slideIndex];
 
-		el.style.backgroundImage = "url('" + IMAGES[imageIndex] + "')";
+		el.style.backgroundImage = "url('" + order[imageIndex] + "')";
 		el.className = "slide";
 		void el.offsetWidth; // relance l'animation
 		el.className = "slide on " + (zoomFlip ? "zoom-b" : "zoom-a");
 		other.className = other.className.replace(" on", "");
 
 		zoomFlip = !zoomFlip;
-		imageIndex = (imageIndex + 1) % IMAGES.length;
+		imageIndex = imageIndex + 1;
+		if (imageIndex >= order.length) {
+			order = newOrder(order[order.length - 1]); // nouveau tour, nouvel ordre
+			imageIndex = 0;
+		}
 		slideIndex = 1 - slideIndex;
 	}
 	nextSlide();
