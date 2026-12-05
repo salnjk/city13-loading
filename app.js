@@ -11,7 +11,7 @@
 	for (var p = 0; p < IMAGES.length; p++) { var img = new Image(); img.src = IMAGES[p]; }
 	var SLIDE_TIME = 12000;   // ms par image
 	var TIP_TIME = 8000;      // ms par astuce
-	var MUSIC_MAX = 0.6;      // volume max (multiplié par le volume du joueur)
+	var MUSIC_MAX = 0.08;     // volume max (très bas : simple fond sonore) (multiplié par le volume du joueur)
 
 	// tag : CONSEIL (bleu), civ = RAPPEL CIVIQUE (jaune), warn = ATTENTION (rouge), lore = LORE (gris)
 	var TIPS = [
